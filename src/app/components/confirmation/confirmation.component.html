@@ -1,0 +1,13 @@
+<div class="confirmation-container">
+  <h2>🎉 Order Confirmed!</h2>
+
+  <p class="message">
+    Thank you <strong>{{ name }}</strong> for your purchase!
+  </p>
+
+  <p class="total">
+    Your total is <strong>${{ total | number:'1.2-2' }}</strong>
+  </p>
+
+  <button (click)="backToProducts()">Back to Products</button>
+</div>

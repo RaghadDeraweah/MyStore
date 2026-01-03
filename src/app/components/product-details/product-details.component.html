@@ -1,0 +1,27 @@
+<div class="details-container" *ngIf="product">
+
+  <div class="card">
+    <img [src]="product.url" alt="{{ product.name }}" />
+
+    <div class="info">
+      <h2>{{ product.name }}</h2>
+      <p class="price">${{ product.price }}</p>
+      <p class="description">{{ product.description }}</p>
+
+      <div class="actions">
+        <input
+          type="number"
+          min="1"
+          [(ngModel)]="quantity"
+        />
+
+        <button (click)="addToCart()">
+          Add to Cart
+        </button>
+      </div>
+      <button class="back-btn" (click)="goBack()">
+         ← Back to Products
+      </button>
+    </div>
+  </div>
+</div>

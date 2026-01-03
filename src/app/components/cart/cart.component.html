@@ -1,0 +1,36 @@
+<div class="cart-container">
+  <h2>Your Cart</h2>
+
+  <div *ngIf="(cartItems$ | async) as items">
+    <p *ngIf="items.length === 0" class="empty">
+      Your cart is empty 🛒
+    </p>
+
+    <div *ngFor="let item of items" class="cart-item">
+      <div class="info">
+        <h4>{{ item.product.name }}</h4>
+        <p>${{ item.product.price }}</p>
+      </div>
+
+      <input
+        type="number"
+        min="1"
+        [value]="item.quantity"
+        (change)="updateQuantity(item.product.id, $any($event.target).value)"
+      />
+
+      <button class="danger" (click)="removeItem(item.product.id)">
+        Remove
+      </button>
+    </div>
+
+    <div class="summary" *ngIf="items.length > 0">
+      <h3>Total: ${{ getTotal() }}</h3>
+
+      <div class="actions">
+        <button class="secondary" (click)="clearCart()">Clear Cart</button>
+        <button class="primary" (click)="checkout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>

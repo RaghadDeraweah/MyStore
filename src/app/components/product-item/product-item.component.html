@@ -1,0 +1,16 @@
+<div class="product-container" >
+  <img [src]="product.url" [alt]="product.name" [routerLink]="['/product/', product.id]">
+
+  <h3>{{ product.name }}</h3>
+  <p>{{ product.price | currency }}</p>
+
+  <label>
+    Quantity:
+    <input
+      type="number"
+      min="1"
+      [(ngModel)]="quantity" class="select_input">
+  </label>
+
+  <button (click)="addToCart()">Add to Cart</button>
+</div>
