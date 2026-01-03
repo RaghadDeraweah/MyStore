@@ -9,7 +9,9 @@
     <input
       type="number"
       min="1"
-      [(ngModel)]="quantity" class="select_input">
+      [ngModel]="quantity"
+      (ngModelChange)="onQuantityChange($event)"
+      class="select_input">
   </label>
 
   <button (click)="addToCart()">Add to Cart</button>

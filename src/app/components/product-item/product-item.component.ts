@@ -1,6 +1,5 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Product } from '../../models/product';
-import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-product-item',
@@ -10,14 +9,19 @@ import { CartService } from '../../services/cart.service';
 export class ProductItemComponent {
 
   @Input() product!: Product;
+
+  @Output() addToCartEvent = new EventEmitter<{ product: Product; quantity: number }>();
+
   quantity: number = 1;
 
-  constructor(private cartService: CartService) {}
+  onQuantityChange(value: number) {
+    this.quantity = value;
+  }
 
-  addToCart(): void {
-    this.cartService.addToCart(this.product, this.quantity);
-    alert('Product added to cart!');
-
-
+  addToCart() {
+    this.addToCartEvent.emit({
+      product: this.product,
+      quantity: this.quantity
+    });
   }
 }
